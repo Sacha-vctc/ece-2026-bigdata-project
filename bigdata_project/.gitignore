@@ -1,0 +1,9 @@
+# Raw data is downloaded by src/01_ingest_raw.sh and stored in S3, not in Git
+data/
+__pycache__/
+.venv/
+spark-warehouse/
+# Credentials never go to Git
+.aws/
+*.env
+.polaris-credentials.env
