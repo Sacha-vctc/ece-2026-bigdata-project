@@ -20,7 +20,7 @@ RAW = f"s3a://{BUCKET}/bigdata_project/raw/atp/atp_matches_*.csv"
 QUALITY_CSV = f"s3a://{BUCKET}/bigdata_project/processed/quality_report"
 
 # Cleaning rules, applied in this order. A row is counted against the first rule it breaks.
-RULES = [
+RULES = lambda: [  # built lazily: Spark 4 needs an active session for F.col
     ("missing_surface", F.col("surface").isNull()),
     ("davis_cup", F.col("tourney_level") == "D"),
     ("walkover", F.col("score").rlike("(?i)W/O")),
@@ -72,7 +72,7 @@ def read_bronze(spark: SparkSession) -> DataFrame:
 def apply_rules(bronze: DataFrame):
     """Return the kept rows and the number of rows removed by each rule."""
     rule_name = F.lit(None).cast("string")
-    for name, condition in reversed(RULES):
+    for name, condition in reversed(RULES()):
         rule_name = F.when(condition, F.lit(name)).otherwise(rule_name)
     flagged = bronze.withColumn("rejected_by", rule_name).cache()
     report = (
