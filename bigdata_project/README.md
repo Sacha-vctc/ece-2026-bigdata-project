@@ -46,3 +46,5 @@ Every step is idempotent: the raw files are overwritten with identical content, 
 src/config.sh` and rerun the failed step and the following ones. If the S3 credentials of Polaris expired, update the
 `polaris-s3` secret and restart Polaris (`kubectl rollout restart deployment/polaris`). Execution traces are in
 `evidence/`.
+
+**Results** (14 361 completed matches, 2019-2024): upset rate clay 38.0 % (± 1.4), hard 36.3 % (± 1.0), grass 35.2 % (± 2.4), 95 % confidence intervals. Recomputed independently from the raw CSV files by `src/04_verify_duckdb.py`.
